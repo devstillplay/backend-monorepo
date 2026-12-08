@@ -19,8 +19,13 @@ export default function StillPlayCard({ fullWidth = false }: { fullWidth?: boole
     });
   };
 
-  const tiltX = hovering ? (pos.y - 0.5) * -18 : 0;
-  const tiltY = hovering ? (pos.x - 0.5) * 18 : 0;
+  // Resting pose: slightly slanted so the card reads as a physical object.
+  const baseTiltX = 6;
+  const baseTiltY = -8;
+  const baseTiltZ = -3;
+
+  const tiltX = baseTiltX + (hovering ? (pos.y - 0.5) * -14 : 0);
+  const tiltY = baseTiltY + (hovering ? (pos.x - 0.5) * 14 : 0);
 
   const maxW = fullWidth ? "100%" : 420;
 
@@ -51,7 +56,7 @@ export default function StillPlayCard({ fullWidth = false }: { fullWidth?: boole
             setPos({ x: 0.5, y: 0.5 });
           }}
           style={{
-            transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`,
+            transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg) rotateZ(${baseTiltZ}deg)`,
             transition: "transform 0.18s ease-out, box-shadow 0.3s ease",
           }}
           sx={{
@@ -59,12 +64,13 @@ export default function StillPlayCard({ fullWidth = false }: { fullWidth?: boole
             overflow: "hidden",
             p: { xs: 3, md: 4 },
             borderRadius: 3,
-            bgcolor: "#1a1a1a",
+            background: "linear-gradient(145deg, #0f6b45 0%, #0b7b4c 45%, #07472f 100%)",
             color: "white",
             width: "100%",
+            border: "1px solid rgba(255,255,255,0.12)",
             boxShadow: hovering
-              ? "0 32px 64px rgba(0,0,0,0.55)"
-              : "0 12px 40px rgba(0,0,0,0.2)",
+              ? "0 34px 60px -12px rgba(4,40,27,0.75), 0 18px 30px -14px rgba(0,0,0,0.5)"
+              : "0 24px 44px -16px rgba(4,40,27,0.6), 0 10px 22px -12px rgba(0,0,0,0.35)",
             transformStyle: "preserve-3d",
           }}
         >
@@ -82,16 +88,16 @@ export default function StillPlayCard({ fullWidth = false }: { fullWidth?: boole
             }}
           />
           <Box sx={{ position: "relative", zIndex: 2 }}>
-            <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.6)", letterSpacing: 2 }}>
+            <Typography variant="caption" sx={{ color: "#aab4b0", letterSpacing: 2 }}>
               STILL PLAY
             </Typography>
-            <Typography variant="h5" sx={{ fontWeight: 700, mt: 1, mb: 3, color: "white" }}>
+            <Typography variant="h5" sx={{ fontWeight: 700, mt: 1, mb: 3, color: "#e2e6e4" }}>
               YOUR CREDIT. YOUR POSSIBILITIES.
             </Typography>
-            <Typography variant="h6" sx={{ letterSpacing: 4, color: "white", mb: 1 }}>
+            <Typography variant="h6" sx={{ letterSpacing: 4, color: "#c9d1cd", mb: 1 }}>
               •••• •••• •••• 0000
             </Typography>
-            <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.6)" }}>
+            <Typography variant="caption" sx={{ color: "#aab4b0" }}>
               CONCEPT · Illustrative preview
             </Typography>
             <Box sx={{ mt: 3, display: "flex", justifyContent: "flex-end" }}>
