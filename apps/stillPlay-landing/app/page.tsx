@@ -28,6 +28,16 @@ import PeopleIcon from "@mui/icons-material/People";
 import LocalAtmIcon from "@mui/icons-material/LocalAtm";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import PaymentIcon from "@mui/icons-material/Payment";
+import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
+import StorefrontIcon from "@mui/icons-material/Storefront";
+import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
+import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
+import TuneIcon from "@mui/icons-material/Tune";
+import NotificationsActiveIcon from "@mui/icons-material/NotificationsActive";
+import AssessmentIcon from "@mui/icons-material/Assessment";
+import CreditCardIcon from "@mui/icons-material/CreditCard";
+import TimelineIcon from "@mui/icons-material/Timeline";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
@@ -39,6 +49,7 @@ import {
 } from "../lib/config";
 import { joinWaitlist } from "../lib/waitlist";
 import WebinarPromo from "../components/WebinarPromo";
+import StillPlayCard from "../components/StillPlayCard";
 
 const SECURITY_ITEMS = [
   {
@@ -181,7 +192,6 @@ const EARLY_ACCESS_ITEMS = [
   "Early feature access",
 ];
 
-/** Optional — maps to admin Survey columns Business / Partner type for bettor waitlist */
 const LANDING_WAITLIST_PARTNER_TYPES = [
   "Individual bettor",
   "Betting syndicate / group",
@@ -196,6 +206,93 @@ const FINANCIAL_PARTNER_TYPES = [
   "Microfinance",
   "Other liquidity partner",
 ] as const;
+
+const ECOSYSTEM_SIDES = [
+  {
+    title: "People",
+    desc: "Credit you can follow from approval to repayment.",
+    icon: PeopleIcon,
+  },
+  {
+    title: "Businesses",
+    desc: "Accept approved credit payments through a connected customer journey.",
+    icon: StorefrontIcon,
+  },
+  {
+    title: "Capital",
+    desc: "Funding allocation, monitoring and reporting through agreed workflows.",
+    icon: AccountBalanceIcon,
+  },
+];
+
+const CORE_FLOW = [
+  "Credit assessment",
+  "Funding",
+  "Transaction authorisation",
+  "Settlement",
+  "Repayment tracking",
+];
+
+const INDUSTRIES = [
+  "Betting & Gaming",
+  "Retail & E-commerce",
+  "Telecoms",
+  "Streaming & Entertainment",
+  "Mobility & Logistics",
+  "Education",
+  "Healthcare & Pharmaceuticals",
+  "SMEs & Wholesale",
+];
+
+const RESPONSIBLE_ITEMS = [
+  {
+    title: "See the full amount",
+    desc: "Review charges, total repayable and due dates before saying yes.",
+    icon: VisibilityIcon,
+  },
+  {
+    title: "Set your own limits",
+    desc: "Spending and category controls designed to keep use within your means.",
+    icon: TuneIcon,
+  },
+  {
+    title: "Stay ahead of due dates",
+    desc: "Repayment reminders and clear visibility of what you owe.",
+    icon: NotificationsActiveIcon,
+  },
+  {
+    title: "Assessed, never assumed",
+    desc: "Access based on affordability, verification and risk assessment.",
+    icon: AssessmentIcon,
+  },
+];
+
+const ACCESS_WAYS = [
+  {
+    num: "01",
+    title: "Partner checkout",
+    desc: "Choose Still Play at an integrated business, connect your account, review eligibility and terms, then confirm the payment.",
+    steps: [
+      "Choose a product or service.",
+      "Select Still Play at checkout.",
+      "Authenticate and review your transaction terms.",
+      "Confirm an eligible payment to the business.",
+      "Track the transaction and repayment in Still Play.",
+    ],
+  },
+  {
+    num: "02",
+    title: "Still Play app",
+    desc: "Open Still Play, choose a connected merchant or platform, and direct an eligible transaction to its service.",
+    steps: [
+      "Open Explore in the app.",
+      "Choose a business or platform.",
+      "Select a product, service or amount.",
+      "Review eligibility, total cost and due date.",
+      "Confirm and follow the transaction in your activity.",
+    ],
+  },
+];
 
 export default function LandingPage() {
   const [waitlistName, setWaitlistName] = useState("");
@@ -284,6 +381,12 @@ export default function LandingPage() {
             <Grid item xs={12} md={6}>
               <Stack spacing={3} alignItems="flex-start" textAlign="left">
                 <Typography
+                  variant="overline"
+                  sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2 }}
+                >
+                  Credit infrastructure · Built for Africa
+                </Typography>
+                <Typography
                   variant="h3"
                   component="h1"
                   sx={{
@@ -323,7 +426,7 @@ export default function LandingPage() {
                     lineHeight: 1.6,
                   }}
                 >
-                  Still Play provides instant betting credit to verified sports bettors, delivered directly into betting wallets through secure integrations with betting platforms.
+                  Still Play provides instant betting credit to verified sports bettors, delivered directly into betting wallets through secure integrations with betting platforms. Access credit through the businesses you use every day.
                 </Typography>
                 <Typography variant="body2" sx={{ color: "#6b6b6b" }}>
                   {COMPANY_NAME}
@@ -345,7 +448,7 @@ export default function LandingPage() {
                       "&:hover": { backgroundColor: "#e6ac00" },
                     }}
                   >
-                    Join Bettor Waitlist
+                    Join the Waitlist
                   </Button>
                   <Button
                     component={Link}
@@ -363,9 +466,12 @@ export default function LandingPage() {
                       "&:hover": { borderColor: "#0a6b3a", backgroundColor: "rgba(11,123,76,0.04)" },
                     }}
                   >
-                    Become Financial Partner
+                    Become a Partner
                   </Button>
                 </Stack>
+                <Typography variant="caption" sx={{ color: "#6b6b6b" }}>
+                  Free to join. Subject to eligibility and approval.
+                </Typography>
               </Stack>
             </Grid>
             <Grid item xs={12} md={6}>
@@ -375,12 +481,16 @@ export default function LandingPage() {
                   justifyContent: "center",
                   alignItems: "center",
                   minHeight: { xs: 280, md: 420 },
+                  "&:hover": { transform: "none", boxShadow: "none" },
                 }}
               >
                 <Box
-                  component="img"
+                  component={motion.img}
                   src="/assets/splashLOGO.svg"
                   alt="Still Play"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
+                  transition={{ opacity: { duration: 0.6 }, scale: { duration: 0.6 }, y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.6 } }}
                   sx={{
                     width: "100%",
                     maxWidth: { xs: 260, sm: 320, md: 380 },
@@ -458,7 +568,7 @@ export default function LandingPage() {
             Simple, fast, and secure betting credit in four steps
           </Typography>
           <Grid container spacing={4}>
-            {HOW_IT_WORKS.map((item, i) => (
+            {HOW_IT_WORKS.map((item) => (
               <Grid item xs={12} sm={6} md={3} key={item.step}>
                 <Box
                   component={motion.div}
@@ -490,6 +600,120 @@ export default function LandingPage() {
                   </Typography>
                   <Typography variant="body2" sx={{ color: "#4a4a4a" }}>
                     {item.desc}
+                  </Typography>
+                </Box>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Checkout concept */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#f5f5f5" }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={6} alignItems="center">
+            <Grid item xs={12} md={6}>
+              <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2 }}>
+                Discover the connected credit ecosystem
+              </Typography>
+              <Typography variant="h3" sx={{ fontWeight: 700, mt: 1, mb: 2, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2.2rem" }, lineHeight: 1.2 }}>
+                One more thing.{" "}
+                <Box component="span" sx={{ fontStyle: "italic", color: "#0b7b4c" }}>
+                  A little flexibility.
+                </Box>
+              </Typography>
+              <Typography variant="body1" sx={{ color: "#4a4a4a", mb: 3, lineHeight: 1.6 }}>
+                Purchase total ₦18,500. Choose how to pay at partner checkout, or use the Still Play app to explore connected services from one place.
+              </Typography>
+              <Typography variant="body2" sx={{ color: "#6b6b6b" }}>
+                Review the full cost before you accept. Illustrative preview. Figures and screens are examples. Access is subject to eligibility and clear terms shown before confirmation.
+              </Typography>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Box
+                sx={{
+                  p: 3,
+                  borderRadius: 3,
+                  bgcolor: "white",
+                  border: "1px solid",
+                  borderColor: "rgba(0,0,0,0.08)",
+                  boxShadow: "0 8px 30px rgba(0,0,0,0.06)",
+                }}
+              >
+                <Typography variant="caption" sx={{ color: "#6b6b6b", fontWeight: 700, letterSpacing: 1 }}>
+                  YOUR CHECKOUT
+                </Typography>
+                <Typography variant="h6" sx={{ fontWeight: 700, mt: 1, mb: 2, color: "#1a1a1a" }}>
+                  Choose how to pay
+                </Typography>
+                <Stack spacing={1.5}>
+                  {["Card", "Bank transfer", "Online checkout"].map((opt) => (
+                    <Box
+                      key={opt}
+                      sx={{
+                        px: 2,
+                        py: 1.25,
+                        borderRadius: 2,
+                        border: "1px solid",
+                        borderColor: "rgba(0,0,0,0.12)",
+                        color: "#4a4a4a",
+                      }}
+                    >
+                      {opt}
+                    </Box>
+                  ))}
+                  <Box
+                    sx={{
+                      px: 2,
+                      py: 1.5,
+                      borderRadius: 2,
+                      bgcolor: "#0b7b4c",
+                      color: "white",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <PaymentIcon />
+                      <Typography sx={{ fontWeight: 700 }}>Pay with STILL PLAY</Typography>
+                    </Stack>
+                    <Typography variant="body2">Pay later, with control →</Typography>
+                  </Box>
+                </Stack>
+                <Typography variant="caption" sx={{ display: "block", mt: 2, color: "#6b6b6b" }}>
+                  Purchase total ₦18,500
+                </Typography>
+              </Box>
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* The Opportunity */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#000", color: "white" }}>
+        <Container maxWidth="lg">
+          <Typography variant="overline" sx={{ color: "#FFC107", fontWeight: 700, letterSpacing: 2, display: "block", textAlign: "center", mb: 1 }}>
+            The opportunity
+          </Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 2, color: "white", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+            Life doesn’t wait{" "}
+            <Box component="span" sx={{ fontStyle: "italic", color: "#FFC107" }}>
+              for payday.
+            </Box>
+          </Typography>
+          <Typography variant="body1" sx={{ textAlign: "center", maxWidth: 720, mx: "auto", mb: 6, color: "rgba(255,255,255,0.85)" }}>
+            People shop, book and use services across many businesses. Still Play connects eligible credit to those everyday transactions. Still Play brings users, businesses and liquidity partners into one connected system.
+          </Typography>
+          <Grid container spacing={4} justifyContent="center">
+            {OPPORTUNITY_STATS.map((stat) => (
+              <Grid item xs={12} sm={4} key={stat.label}>
+                <Box sx={{ textAlign: "center" }}>
+                  <Typography variant="h3" sx={{ fontWeight: 800, mb: 1, color: "#FFC107", fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" } }}>
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body1" sx={{ color: "white" }}>
+                    {stat.label}
                   </Typography>
                 </Box>
               </Grid>
@@ -536,30 +760,191 @@ export default function LandingPage() {
         </Container>
       </Box>
 
-      {/* The Opportunity */}
-      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#000", color: "white" }}>
+      {/* Two ways to access credit */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
         <Container maxWidth="lg">
-          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 6, color: "white", fontSize: { xs: "1.5rem", md: "2rem" } }}>
-            The Opportunity
+          <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2, display: "block", textAlign: "center", mb: 1 }}>
+            Two ways to access credit
           </Typography>
-          <Grid container spacing={4} justifyContent="center">
-            {OPPORTUNITY_STATS.map((stat) => (
-              <Grid item xs={12} sm={4} key={stat.label}>
-                <Box sx={{ textAlign: "center" }}>
-                  <Typography variant="h3" sx={{ fontWeight: 800, mb: 1, color: "#FFC107", fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" } }}>
-                    {stat.value}
+          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 2, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+            Start at checkout.{" "}
+            <Box component="span" sx={{ fontStyle: "italic", color: "#0b7b4c" }}>
+              Or start in the app.
+            </Box>
+          </Typography>
+          <Typography variant="body1" sx={{ textAlign: "center", maxWidth: 720, mx: "auto", mb: 6, color: "#4a4a4a" }}>
+            Still Play connects credit to a selected purchase or service across its integrated business network.
+          </Typography>
+          <Grid container spacing={4}>
+            {ACCESS_WAYS.map((way) => (
+              <Grid item xs={12} md={6} key={way.num}>
+                <Box
+                  sx={{
+                    p: 4,
+                    borderRadius: 3,
+                    bgcolor: "#f8f9fa",
+                    border: "1px solid",
+                    borderColor: "rgba(0,0,0,0.08)",
+                    height: "100%",
+                  }}
+                >
+                  <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700 }}>
+                    {way.num} · {way.title === "Partner checkout" ? "PARTNER CHECKOUT" : "STILL PLAY APP"}
                   </Typography>
-                  <Typography variant="body1" sx={{ color: "white" }}>
-                    {stat.label}
+                  <Typography variant="h6" sx={{ fontWeight: 700, mt: 1, mb: 1, color: "#1a1a1a" }}>
+                    {way.title === "Partner checkout" ? "Choose Still Play where you shop" : "Explore a connected business"}
                   </Typography>
+                  <Typography variant="body2" sx={{ color: "#4a4a4a", mb: 2 }}>
+                    {way.desc}
+                  </Typography>
+                  <Stack spacing={1} component="ol" sx={{ pl: 2, m: 0 }}>
+                    {way.steps.map((s, i) => (
+                      <Typography component="li" variant="body2" key={i} sx={{ color: "#4a4a4a" }}>
+                        {s}
+                      </Typography>
+                    ))}
+                  </Stack>
                 </Box>
               </Grid>
             ))}
           </Grid>
+          <Typography variant="body2" sx={{ textAlign: "center", mt: 4, color: "#6b6b6b" }}>
+            The exact screens can vary with the business integration. The transaction and repayment obligation remain visible in Still Play.
+          </Typography>
         </Container>
       </Box>
 
-      {/* From Betting Discipline to Financial Passport */}
+      {/* Still Play App */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={6} alignItems="center">
+            <Grid item xs={12} md={6}>
+              <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2 }}>
+                Still Play app
+              </Typography>
+              <Typography variant="h3" sx={{ fontWeight: 700, mt: 1, mb: 2, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2.2rem" }, lineHeight: 1.2 }}>
+                Choose a business.{" "}
+                <Box component="span" sx={{ fontStyle: "italic", color: "#0b7b4c" }}>
+                  Track each payment.
+                </Box>
+              </Typography>
+              <Typography variant="body1" sx={{ color: "#4a4a4a", mb: 2, lineHeight: 1.6 }}>
+                Open Explore in the Still Play app, choose a connected business or service, review the transaction and confirm if eligible. Your activity and repayment record stay visible in one place.
+              </Typography>
+              <Typography variant="body2" sx={{ color: "#0b7b4c", fontWeight: 600, mb: 3 }}>
+                Load · Choose · Fund
+              </Typography>
+              <Typography variant="body2" sx={{ color: "#6b6b6b", mb: 3 }}>
+                The Still Play app directs approved credit to a selected transaction in a connected business. It is not an unrestricted cash balance or a bank account.
+              </Typography>
+              <Button
+                component={Link}
+                href="/wallet"
+                variant="contained"
+                sx={{
+                  textTransform: "none",
+                  backgroundColor: "#FFC107",
+                  color: "#fff",
+                  px: 4,
+                  py: 1.25,
+                  borderRadius: 2,
+                  "&:hover": { backgroundColor: "#e6ac00" },
+                }}
+              >
+                Explore the Still Play app
+              </Button>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Box
+                sx={{
+                  p: 3,
+                  borderRadius: 3,
+                  bgcolor: "#f8f9fa",
+                  border: "1px solid",
+                  borderColor: "rgba(0,0,0,0.08)",
+                }}
+              >
+                <Typography variant="caption" sx={{ color: "#6b6b6b", fontWeight: 700, letterSpacing: 1 }}>
+                  STILL PLAY APP · DEMO
+                </Typography>
+                <Typography variant="h6" sx={{ fontWeight: 700, mt: 1, mb: 2, color: "#1a1a1a" }}>
+                  Connected businesses
+                </Typography>
+                <Stack direction="row" spacing={1} sx={{ mb: 2, flexWrap: "wrap" }}>
+                  {["Explore", "Retail", "Telecoms", "Services", "Activity"].map((t) => (
+                    <Chip
+                      key={t}
+                      label={t}
+                      size="small"
+                      sx={{
+                        bgcolor: t === "Explore" ? "#0b7b4c" : "white",
+                        color: t === "Explore" ? "white" : "#4a4a4a",
+                        border: "1px solid rgba(0,0,0,0.12)",
+                      }}
+                    />
+                  ))}
+                </Stack>
+                <Box
+                  sx={{
+                    p: 2,
+                    borderRadius: 2,
+                    bgcolor: "white",
+                    border: "1px solid",
+                    borderColor: "rgba(0,0,0,0.08)",
+                  }}
+                >
+                  <Stack direction="row" alignItems="center" spacing={2}>
+                    <Box
+                      sx={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: "50%",
+                        bgcolor: "#0b7b4c",
+                        color: "white",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontWeight: 700,
+                      }}
+                    >
+                      S
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: "#1a1a1a" }}>
+                        Connected business
+                      </Typography>
+                      <Typography variant="caption" sx={{ color: "#6b6b6b" }}>
+                        Example service
+                      </Typography>
+                    </Box>
+                    <Typography variant="h6" sx={{ fontWeight: 700, color: "#0b7b4c" }}>
+                      ₦5,000
+                    </Typography>
+                  </Stack>
+                  <Button
+                    fullWidth
+                    variant="contained"
+                    sx={{
+                      mt: 2,
+                      textTransform: "none",
+                      bgcolor: "#FFC107",
+                      color: "#fff",
+                      "&:hover": { bgcolor: "#e6ac00" },
+                    }}
+                  >
+                    Review example transaction
+                  </Button>
+                </Box>
+                <Typography variant="caption" sx={{ display: "block", mt: 2, color: "#6b6b6b" }}>
+                  Illustrative preview. Figures and screens are examples.
+                </Typography>
+              </Box>
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Financial Passport */}
       <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
         <Container maxWidth="lg">
           <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 2, color: "#1a1a1a", fontSize: { xs: "1.35rem", sm: "1.5rem", md: "2rem" } }}>
@@ -591,6 +976,127 @@ export default function LandingPage() {
               </Grid>
             ))}
           </Grid>
+        </Container>
+      </Box>
+
+      {/* Connected ecosystem - three sides */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#0b7b4c", color: "white" }}>
+        <Container maxWidth="lg">
+          <Typography variant="overline" sx={{ color: "rgba(255,255,255,0.8)", fontWeight: 700, letterSpacing: 2, display: "block", textAlign: "center", mb: 1 }}>
+            The connected ecosystem
+          </Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 2, color: "white", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+            Three sides.{" "}
+            <Box component="span" sx={{ fontStyle: "italic", color: "#FFC107" }}>
+              One thread.
+            </Box>
+          </Typography>
+          <Typography variant="body1" sx={{ textAlign: "center", maxWidth: 720, mx: "auto", mb: 6, color: "rgba(255,255,255,0.9)" }}>
+            People who need credit. Businesses that serve them. Capital that makes it possible. Still Play is the infrastructure that connects them.
+          </Typography>
+          <Grid container spacing={4} justifyContent="center">
+            {ECOSYSTEM_SIDES.map((side) => {
+              const Icon = side.icon;
+              return (
+                <Grid item xs={12} md={4} key={side.title}>
+                  <Box
+                    sx={{
+                      p: 3,
+                      borderRadius: 2,
+                      bgcolor: "rgba(255,255,255,0.12)",
+                      border: "1px solid rgba(255,255,255,0.2)",
+                      height: "100%",
+                      textAlign: "center",
+                    }}
+                  >
+                    <Box sx={{ color: "#FFC107", mb: 1.5 }}>
+                      <Icon sx={{ fontSize: 40 }} />
+                    </Box>
+                    <Typography variant="h6" sx={{ fontWeight: 700, mb: 1, color: "white" }}>
+                      {side.title}
+                    </Typography>
+                    <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+                      {side.desc}
+                    </Typography>
+                  </Box>
+                </Grid>
+              );
+            })}
+          </Grid>
+          <Typography variant="body2" sx={{ textAlign: "center", mt: 4, color: "rgba(255,255,255,0.85)" }}>
+            For individuals: start at partner checkout or explore a connected business in the Still Play app, then track the transaction and repayment.
+          </Typography>
+        </Container>
+      </Box>
+
+      {/* Still Play Core flow */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
+        <Container maxWidth="lg">
+          <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2, display: "block", textAlign: "center", mb: 1 }}>
+            From access to repayment
+          </Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 2, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+            Still Play Core.{" "}
+            <Box component="span" sx={{ fontStyle: "italic", color: "#0b7b4c" }}>
+              One connected flow.
+            </Box>
+          </Typography>
+          <Grid container spacing={2} justifyContent="center" sx={{ mb: 4 }}>
+            {CORE_FLOW.map((step, i) => (
+              <Grid item xs={12} sm={6} md key={step}>
+                <Box
+                  sx={{
+                    p: 2,
+                    borderRadius: 2,
+                    bgcolor: "#f8f9fa",
+                    border: "1px solid",
+                    borderColor: "rgba(0,0,0,0.08)",
+                    textAlign: "center",
+                    height: "100%",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: "50%",
+                      bgcolor: "#FFC107",
+                      color: "white",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontWeight: 700,
+                      mx: "auto",
+                      mb: 1,
+                    }}
+                  >
+                    {i + 1}
+                  </Box>
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: "#1a1a1a" }}>
+                    {step}
+                  </Typography>
+                </Box>
+              </Grid>
+            ))}
+          </Grid>
+          <Box sx={{ display: "flex", justifyContent: "center" }}>
+            <Button
+              component={Link}
+              href="/platform"
+              variant="outlined"
+              sx={{
+                textTransform: "none",
+                borderColor: "#0b7b4c",
+                color: "#0b7b4c",
+                px: 4,
+                py: 1.25,
+                borderRadius: 2,
+                "&:hover": { borderColor: "#0a6b3a", backgroundColor: "rgba(11,123,76,0.04)" },
+              }}
+            >
+              Explore the platform architecture
+            </Button>
+          </Box>
         </Container>
       </Box>
 
@@ -743,6 +1249,228 @@ export default function LandingPage() {
               }}
             >
               Partner With Still Play
+            </Button>
+          </Box>
+        </Container>
+      </Box>
+
+      {/* For businesses & partners */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
+        <Container maxWidth="lg">
+          <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2, display: "block", textAlign: "center", mb: 1 }}>
+            For businesses &amp; partners
+          </Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 2, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+            Your customers{" "}
+            <Box component="span" sx={{ fontStyle: "italic", color: "#0b7b4c" }}>
+              are already at your checkout.
+            </Box>
+          </Typography>
+          <Typography variant="body1" sx={{ textAlign: "center", maxWidth: 640, mx: "auto", mb: 4, color: "#4a4a4a" }}>
+            Give eligible customers another way to pay, without building lending technology. One integration. One dashboard. Clear settlement.
+          </Typography>
+          <Grid container spacing={2} justifyContent="center" sx={{ mb: 4 }}>
+            {[
+              "Add credit to checkout",
+              "See activity and repayment in one place",
+              "Integrate through API and partner tools",
+              "Make your business discoverable in Still Play Explore",
+            ].map((item) => (
+              <Grid item xs={12} sm={6} md={3} key={item}>
+                <Box
+                  sx={{
+                    p: 2,
+                    borderRadius: 2,
+                    bgcolor: "#f8f9fa",
+                    border: "1px solid",
+                    borderColor: "rgba(0,0,0,0.08)",
+                    textAlign: "center",
+                    height: "100%",
+                  }}
+                >
+                  <CheckCircleIcon sx={{ color: "#0b7b4c", mb: 1 }} />
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: "#1a1a1a" }}>
+                    {item}
+                  </Typography>
+                </Box>
+              </Grid>
+            ))}
+          </Grid>
+          <Box sx={{ display: "flex", justifyContent: "center" }}>
+            <Button
+              component={Link}
+              href="/businesses"
+              sx={{
+                textTransform: "none",
+                bgcolor: "#0b7b4c",
+                color: "#fff",
+                px: 4,
+                py: 1.5,
+                borderRadius: 2,
+                "&:hover": { bgcolor: "#0a6b3a" },
+              }}
+            >
+              Explore business partnerships
+            </Button>
+          </Box>
+        </Container>
+      </Box>
+
+      {/* Multi-industry */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#f5f5f5" }}>
+        <Container maxWidth="lg">
+          <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2, display: "block", textAlign: "center", mb: 1 }}>
+            Multi-industry by design
+          </Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 2, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+            One infrastructure.{" "}
+            <Box component="span" sx={{ fontStyle: "italic", color: "#0b7b4c" }}>
+              Different possibilities.
+            </Box>
+          </Typography>
+          <Typography variant="body1" sx={{ textAlign: "center", maxWidth: 640, mx: "auto", mb: 6, color: "#4a4a4a" }}>
+            Each industry has its own assessment criteria, repayment rules and applicable regulatory requirements.
+          </Typography>
+          <Grid container spacing={2} justifyContent="center">
+            {INDUSTRIES.map((ind) => (
+              <Grid item xs={6} sm={4} md={3} key={ind}>
+                <Box
+                  sx={{
+                    p: 2,
+                    borderRadius: 2,
+                    bgcolor: "white",
+                    border: "1px solid",
+                    borderColor: "rgba(0,0,0,0.08)",
+                    textAlign: "center",
+                    height: "100%",
+                  }}
+                >
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: "#1a1a1a" }}>
+                    {ind}
+                  </Typography>
+                </Box>
+              </Grid>
+            ))}
+          </Grid>
+          <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
+            <Button
+              component={Link}
+              href="/industries"
+              variant="outlined"
+              sx={{
+                textTransform: "none",
+                borderColor: "#0b7b4c",
+                color: "#0b7b4c",
+                px: 4,
+                py: 1.25,
+                borderRadius: 2,
+                "&:hover": { borderColor: "#0a6b3a", backgroundColor: "rgba(11,123,76,0.04)" },
+              }}
+            >
+              Explore all industries
+            </Button>
+          </Box>
+        </Container>
+      </Box>
+
+      {/* Still Play Card */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={6} alignItems="center">
+            <Grid item xs={12} md={6}>
+              <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2 }}>
+                Still Play card
+              </Typography>
+              <Typography variant="h3" sx={{ fontWeight: 700, mt: 1, mb: 2, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2.2rem" }, lineHeight: 1.2 }}>
+                One card.{" "}
+                <Box component="span" sx={{ fontStyle: "italic", color: "#0b7b4c" }}>
+                  Wider reach.
+                </Box>
+              </Typography>
+              <Typography variant="body1" sx={{ color: "#4a4a4a", mb: 3, lineHeight: 1.6 }}>
+                A virtual and physical card connected to your approved credit, starting with participating merchants and widening over time. Subject to issuer and network arrangements.
+              </Typography>
+              <Button
+                component={Link}
+                href="/card"
+                variant="contained"
+                sx={{
+                  textTransform: "none",
+                  backgroundColor: "#FFC107",
+                  color: "#fff",
+                  px: 4,
+                  py: 1.25,
+                  borderRadius: 2,
+                  "&:hover": { backgroundColor: "#e6ac00" },
+                }}
+              >
+                Explore the card roadmap
+              </Button>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <StillPlayCard fullWidth />
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Responsible by design */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
+        <Container maxWidth="lg">
+          <Typography variant="overline" sx={{ color: "#0b7b4c", fontWeight: 700, letterSpacing: 2, display: "block", textAlign: "center", mb: 1 }}>
+            Responsible by design
+          </Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 2, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+            We put the{" "}
+            <Box component="span" sx={{ fontStyle: "italic", color: "#0b7b4c" }}>
+              fine print first.
+            </Box>
+          </Typography>
+          <Grid container spacing={3} sx={{ mt: 2 }}>
+            {RESPONSIBLE_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Grid item xs={12} sm={6} md={3} key={item.title}>
+                  <Box
+                    sx={{
+                      p: 3,
+                      borderRadius: 2,
+                      bgcolor: "#f8f9fa",
+                      border: "1px solid",
+                      borderColor: "rgba(0,0,0,0.08)",
+                      height: "100%",
+                    }}
+                  >
+                    <Box sx={{ color: "#0b7b4c", mb: 1.5 }}>
+                      <Icon sx={{ fontSize: 32 }} />
+                    </Box>
+                    <Typography variant="h6" sx={{ fontWeight: 600, mb: 1, color: "#1a1a1a" }}>
+                      {item.title}
+                    </Typography>
+                    <Typography variant="body2" sx={{ color: "#4a4a4a" }}>
+                      {item.desc}
+                    </Typography>
+                  </Box>
+                </Grid>
+              );
+            })}
+          </Grid>
+          <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
+            <Button
+              component={Link}
+              href="/security"
+              variant="outlined"
+              sx={{
+                textTransform: "none",
+                borderColor: "#0b7b4c",
+                color: "#0b7b4c",
+                px: 4,
+                py: 1.25,
+                borderRadius: 2,
+                "&:hover": { borderColor: "#0a6b3a", backgroundColor: "rgba(11,123,76,0.04)" },
+              }}
+            >
+              Read our approach
             </Button>
           </Box>
         </Container>
@@ -1011,7 +1739,59 @@ export default function LandingPage() {
         </Container>
       </Box>
 
-      {/* Be Among the First to Access Still Play - Waitlist */}
+      {/* People. Business. Capital. CTA */}
+      <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#000", color: "white" }}>
+        <Container maxWidth="lg">
+          <Typography variant="overline" sx={{ color: "#FFC107", fontWeight: 700, letterSpacing: 2, display: "block", textAlign: "center", mb: 1 }}>
+            People. Business. Capital.
+          </Typography>
+          <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 6, color: "white", fontSize: { xs: "1.5rem", md: "2rem" } }}>
+            Your next opportunity{" "}
+            <Box component="span" sx={{ fontStyle: "italic", color: "#FFC107" }}>
+              starts with access.
+            </Box>
+          </Typography>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} justifyContent="center">
+            <Button
+              component={Link}
+              href="#waitlist"
+              variant="contained"
+              sx={{
+                textTransform: "none",
+                backgroundColor: "#FFC107",
+                color: "#fff",
+                px: 4,
+                py: 1.5,
+                borderRadius: 2,
+                "&:hover": { backgroundColor: "#e6ac00" },
+              }}
+            >
+              Join the Waitlist
+            </Button>
+            <Button
+              component={Link}
+              href="#financial-partner"
+              variant="outlined"
+              sx={{
+                textTransform: "none",
+                borderColor: "#FFC107",
+                color: "#FFC107",
+                px: 4,
+                py: 1.5,
+                borderRadius: 2,
+                "&:hover": { borderColor: "#e6ac00", backgroundColor: "rgba(255,193,7,0.08)" },
+              }}
+            >
+              Become a Partner
+            </Button>
+          </Stack>
+          <Typography variant="caption" sx={{ display: "block", textAlign: "center", mt: 2, color: "rgba(255,255,255,0.7)" }}>
+            Free to join. Subject to eligibility and approval.
+          </Typography>
+        </Container>
+      </Box>
+
+      {/* Waitlist */}
       <Box id="waitlist" component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff" }}>
         <Container maxWidth="sm">
           <Typography variant="h4" sx={{ fontWeight: 700, textAlign: "center", mb: 1, color: "#1a1a1a", fontSize: { xs: "1.5rem", md: "2rem" } }}>
@@ -1142,4 +1922,3 @@ export default function LandingPage() {
     </Box>
   );
 }
-
